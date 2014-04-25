@@ -17,15 +17,15 @@ This is an optional parameter that can be used to specify the name of an inner a
 
 ###Example 1
 In this example, the JsonS stream attribute jsonString will have the value 
-"{\"name\" : \"Jane\", \"age\": 25, \"relatives\" : [\"John\", \"Sam\" }"
+`"{\"name\" : \"Jane\", \"age\": 25, \"relatives\" : [\"John\", \"Sam\" }"`
 
 
 
-        stream<JsonType> InputS = Beacon() {
-          param
-            iterations : 1u;
-          output InputS : name = "Jane", age = 25, relatives = ["John", "Sam"];
-        }
+`        stream<JsonType> InputS = Beacon() {`
+          `param`
+            `iterations : 1u;`
+          `output InputS : name = "Jane", age = 25, relatives = ["John", "Sam"];`
+        `}`
         
-        stream<rstring jsonString> JsonS = TupleToJSON(InputS) {}
+        `stream<rstring jsonString> JsonS = TupleToJSON(InputS) {}`
 
