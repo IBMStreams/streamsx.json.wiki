@@ -1,4 +1,5 @@
 Welcome to the streamsx.json wiki!
 
 ##Operators
-* [JSONToTuple operator](https://github.com/IBMStreams/streamsx.json/wiki/JSONToTuple-Operator)
+* [JSONToTuple](https://github.com/IBMStreams/streamsx.json/wiki/JSONToTuple-Operator)
+* [TupleToJSON](https://github.com/IBMStreams/streamsx.json/wiki/TupleToJSON-Operator)
