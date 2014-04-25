@@ -1,5 +1,3 @@
-#JSONToTuple operator
-
 The JSONToTuple operator can be used to convert JSON strings to SPL tuples. The operator inspects the schema of the output stream and converts all matching attributes of the JSON to their SPL counterparts.
 
 ##Namespace
