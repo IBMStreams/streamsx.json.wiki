@@ -6,6 +6,7 @@ Welcome to the streamsx.json wiki!
 
 ##Requirements
 This toolkit has been tested on Streams v3.2 or later.
+There are no other dependencies.
 
 ##Compilation
-To compile the toolkit, run "ant" in the toolkit directory.
+To compile the toolkit, run `ant` in the toolkit directory.
