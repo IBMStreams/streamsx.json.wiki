@@ -16,8 +16,8 @@ This is an optional parameter that can be used to copy the original JSON string 
 `targetAttribute`
 This is an optional parameter that can be used to specify the name of an inner attribute of the output stream to be the root of the SPL typle to be populated. The specified attribute can only be of TUPLE type. By default, the base of the output stream tuple is used to match with the JSON.
 
-#Examples
-##Example 1
+##Examples
+###Example 1
 In the following example, the ParsedS stream will have name = "John" and age = 20.
 
         stream<rstring jsonString> JsonS = Beacon() {
