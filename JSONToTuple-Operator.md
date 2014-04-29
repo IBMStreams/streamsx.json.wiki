@@ -70,9 +70,7 @@ stream<PersonType> ParsedS = JSONToTuple(JsonS) {}
 ###JSON Arrays as Input
 The input string need not be a JSON record. JSON arrays are also supported as input.
 
-In the following example, the incoming JSON string is expected to be a string since the _targetAttribute_ parameter points to a list type.  
-
-In the example below, MyType can be any SPL type.
+In the following example, the incoming JSON string is expected to be a string since the _targetAttribute_ parameter points to a list type. Here MyType can be any SPL type.
 
 Note that the _targetAttribute_ is required to be specified in case the input is a JSON array and it must point to a collection type (list, blist, set, bset).
 
