@@ -14,10 +14,10 @@ This is an optional parameter that can be used to specify the name of the input 
 This is an optional parameter that can be used to copy the original JSON string to the output stream. It should contain the name of the output stream attribute, of type USTRING or RSTRING. By default, the input JSON string will not be copied to the output stream.
 
 `targetAttribute`
-This is an optional parameter that can be used to specify the name of an inner attribute of the output stream to be the root of the SPL typle to be populated. The specified attribute can only be of TUPLE type. By default, the base of the output stream tuple is used to match with the JSON.
+This is an optional parameter that can be used to specify the name of an inner attribute of the output stream to be the root of the SPL typle to be populated. By default, the base of the output stream tuple is used to match with the JSON.
 
 ##Examples
-###Example 1
+###Simple Conversion
 In the following example, the ParsedS stream will have name = "John" and age = 20.
 
         stream<rstring jsonString> JsonS = Beacon() {
@@ -30,4 +30,22 @@ In the following example, the ParsedS stream will have name = "John" and age = 2
         stream<rstring name, int32 age> ParsedS = JSONToTuple(JsonS) {
         }
         
+###Nested Attributes
+Nested attributes are handled the same way
+In the following example, the ParsedS stream will have name = "John", age = 20, address = { NY, USA }
+
+```
+        type AddressType = rstring state, rstring country;
+        type PersonType = rstring name, int32 age, AddressType address;
+        stream<rstring jsonString> JsonS = Beacon() {
+                param 
+                  iterations : 1u;
+                output JsonS : 
+                  jsonString = "{\"name\" : \"John\", \"age\" : 20 , \"address\" : { \"state\" : \"NY\", \"country\" : \"USA\" } }";
+                        
+        }
+
+        stream<PersonType> ParsedS = JSONToTuple(JsonS) {
+        }
+```        
 
