@@ -31,12 +31,31 @@ In the following example, the ParsedS stream will have name = "John" and age = 2
         }
         
 ###Nested Attributes
-Nested attributes are handled the same way
+Nested attributes are handled the same way.  
 In the following example, the ParsedS stream will have name = "John", age = 20, address = { NY, USA }
 
 ```
         type AddressType = rstring state, rstring country;
         type PersonType = rstring name, int32 age, AddressType address;
+        stream<rstring jsonString> JsonS = Beacon() {
+                param 
+                  iterations : 1u;
+                output JsonS : 
+                  jsonString = "{\"name\" : \"John\", \"age\" : 20 , \"address\" : { \"state\" : \"NY\", \"country\" : \"USA\" } }";
+                        
+        }
+
+        stream<PersonType> ParsedS = JSONToTuple(JsonS) {
+        }
+```        
+
+###Subset of Attributes
+You need to only specify the attributes you want in your streams. All other attributes will be ignored.
+In the following example, only the _country_ attribute is extracted
+
+```
+        type AddressType = rstring country;
+        type PersonType = AddressType address;
         stream<rstring jsonString> JsonS = Beacon() {
                 param 
                   iterations : 1u;
