@@ -49,7 +49,7 @@ stream<PersonType> ParsedS = JSONToTuple(JsonS) {}
 ```        
 
 ###Subset of Attributes
-You need to only specify the attributes you want in your streams. All other attributes will be ignored.  
+You need to only specify the attributes you want in your output stream. All other attributes in the JSON will be ignored.  
 
 In the following example, only the _country_ attribute is extracted
 
