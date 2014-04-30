@@ -50,3 +50,20 @@ stream<rstring jsonString> JsonS = TupleToJSON(InputS) {
     rootAttribute : "address";
 }
 ```     
+###JSON Arrays as Output
+
+In this example, the JsonS stream attribute jsonString will be an array containing this value 
+`"[\"John\", \"Sam\" }"`
+
+Note that the list can contain any supported SPL type.
+
+```
+  stream<list<rstring> relatives> InputS = Beacon() {
+    param
+      iterations : 1u;
+    output InputS : relatives = ["John", "Sam"];
+  }
+  stream<rstring jsonString> JsonS = TupleToJSON(InputS) {
+    rootAttribute : "relatives";
+  }
+```
