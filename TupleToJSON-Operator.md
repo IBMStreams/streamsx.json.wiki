@@ -11,11 +11,11 @@ Following parameters are supported
 This is an optional parameter that can be used to specify the name of the output stream attribute that should be populated with the JSON string. By default, the operator expects an attribute named "jsonString" to be present in the output stream. This attribute can be either of USTRING or RSTRING type.
 
 `rootAttribute`
-This is an optional parameter that can be used to specify the name of an inner attribute of the input stream to be used as the root of the SPL type to be converted to JSON. The specified attribute can only be of TUPLE type. By default, the base of the input stream tuple is used to convert to JSON
+This is an optional parameter that can be used to specify the name of an inner attribute of the input stream to be used as the root of the SPL type to be converted to JSON. By default, the base of the input stream tuple is used to convert to JSON
 
 ##Examples
 
-###Example 1
+###Simple Conversion
 In this example, the JsonS stream attribute jsonString will have the value 
 `"{\"name\" : \"Jane\", \"age\": 25, \"relatives\" : [\"John\", \"Sam\" }"`
 
@@ -27,3 +27,26 @@ In this example, the JsonS stream attribute jsonString will have the value
   }
   stream<rstring jsonString> JsonS = TupleToJSON(InputS) {}
 ```
+
+###Converting part of the SPL tuple 
+You can optionally specify an attribute of the SPL tuple to be converted to JSON.
+In the following example the output JSON is only the address part. `{ \"state\" : \"NY\", \"country\" : \"USA\" }`
+
+Note that this only works on first level attributes.
+
+```
+type AddressType = rstring state, rstring country;
+type PersonType = rstring name, AddressType address;
+
+stream<PersonType> InputS = Beacon() {
+  param 
+    iterations : 1u;
+  output InputS : 
+    InputS = { name = "John", address = { state= "NY", country = "USA" } };
+}
+
+stream<rstring jsonString> JsonS = TupleToJSON(InputS) {
+  param 
+    rootAttribute : "address";
+}
+```     
