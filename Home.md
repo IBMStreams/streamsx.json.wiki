@@ -1,5 +1,7 @@
 Welcome to the streamsx.json wiki!
 
+For SPLDOC see [here](http://ibmstreams.github.io/streamsx.json)
+
 ##Operators
 * [JSONToTuple](https://github.com/IBMStreams/streamsx.json/wiki/JSONToTuple-Operator)
 * [TupleToJSON](https://github.com/IBMStreams/streamsx.json/wiki/TupleToJSON-Operator)
