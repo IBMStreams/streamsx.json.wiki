@@ -53,7 +53,7 @@ stream<rstring jsonString> JsonS = TupleToJSON(InputS) {
 ###JSON Arrays as Output
 
 In this example, the JsonS stream attribute jsonString will be an array containing this value 
-`"["John", "Sam" ]"`
+`["John", "Sam" ]`
 
 Note that the list can contain any supported SPL type.
 
