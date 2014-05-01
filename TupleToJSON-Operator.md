@@ -17,7 +17,7 @@ This is an optional parameter that can be used to specify the name of an inner a
 
 ###Simple Conversion
 In this example, the JsonS stream attribute jsonString will have the value 
-`"{"name" : "Jane", "age": 25, "relatives" : ["John", "Sam" ] }"`
+`{"name" : "Jane", "age": 25, "relatives" : ["John", "Sam" ] }`
 
 ```
   stream<rstring name, int32 age, list<rstring> relatives> InputS = Beacon() {
