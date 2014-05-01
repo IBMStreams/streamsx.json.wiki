@@ -17,7 +17,7 @@ This is an optional parameter that can be used to specify the name of an inner a
 
 ###Simple Conversion
 In this example, the JsonS stream attribute jsonString will have the value 
-`"{\"name\" : \"Jane\", \"age\": 25, \"relatives\" : [\"John\", \"Sam\" }"`
+`"{\"name\" : \"Jane\", \"age\": 25, \"relatives\" : [\"John\", \"Sam\" ] }"`
 
 ```
   stream<rstring name, int32 age, list<rstring> relatives> InputS = Beacon() {
@@ -53,7 +53,7 @@ stream<rstring jsonString> JsonS = TupleToJSON(InputS) {
 ###JSON Arrays as Output
 
 In this example, the JsonS stream attribute jsonString will be an array containing this value 
-`"[\"John\", \"Sam\" }"`
+`"[\"John\", \"Sam\" ]"`
 
 Note that the list can contain any supported SPL type.
 
