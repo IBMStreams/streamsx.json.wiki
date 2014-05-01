@@ -82,7 +82,7 @@ stream<rstring jsonString> InputS = Beacon() {
   output InputS : jsonString = "[{\"name\" : \"John\"}, {\"name\" : \"Kate\"} ]";
 }
 
-stream<list<MyType> mylist> OutputS = com.ibm.streamsx.json::JSONToTuple(InputS) {
+stream<list<MyType> mylist> OutputS = JSONToTuple(InputS) {
   param
   targetAttribute : "mylist";
 }
