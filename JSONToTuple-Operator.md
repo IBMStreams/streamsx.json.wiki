@@ -79,7 +79,7 @@ Note that the _targetAttribute_ is required to be specified in case the input is
 MyType = rstring name;
 stream<rstring jsonString> InputS = Beacon() {
   param iterations : 1u;
-  output InputS : jsonString = "[{\"name\" : \"John\"},{}, {\"name\" : \"Kate\"} ]";
+  output InputS : jsonString = "[{\"name\" : \"John\"}, {\"name\" : \"Kate\"} ]";
 }
 
 stream<list<MyType> mylist> OutputS = com.ibm.streamsx.json::JSONToTuple(InputS) {
