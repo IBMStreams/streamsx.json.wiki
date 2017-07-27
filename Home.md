@@ -1,4 +1,4 @@
-Welcome to the streamsx.json wiki!
+# Welcome to the streamsx.json wiki!
 
 For SPLDOC see [here](http://ibmstreams.github.io/streamsx.json)
 
