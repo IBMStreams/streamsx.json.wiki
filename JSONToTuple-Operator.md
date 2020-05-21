@@ -100,3 +100,7 @@ This is an optional parameter that can be used to copy the original JSON string 
 
 `targetAttribute`
 This is an optional parameter that can be used to specify the name of an inner attribute of the output stream to be the root of the SPL typle to be populated. By default, the base of the output stream tuple is used to match with the JSON.
+
+
+# Reference
+[SPLDoc](https://ibmstreams.github.io/streamsx.json/com.ibm.streamsx.json/doc/spldoc/html/)
